@@ -2,11 +2,21 @@
 
 import argparse
 import sys
-
+from guardrails import Guardrails, GuardrailError
 from researcher import research_business
 from report_generator import save_report
 
+try:
+    guardrails.require_approval(
+        action="publish",
+        content=report
+    )
 
+    # Publishing function goes here
+    print("Publishing approved!")
+
+except GuardrailError as e:
+    print("BLOCKED:", e)
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Research a business and save a cited Markdown brief."
